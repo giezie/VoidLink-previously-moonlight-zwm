@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: Build IPA
-    runs-on: macos-latest
+    runs-on: xcode-27
 
     steps:
       - name: Checkout
@@ -24,8 +24,9 @@ jobs:
           echo "COMMIT_TIME=$COMMIT_TIME" >> $GITHUB_ENV
       - name: Select Xcode
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.5.app/Contents/Developer
+          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
           xcodebuild -version
+          xcodebuild -showsdks
 
       - name: Find Xcode Project
         run: |
